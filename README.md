@@ -9,8 +9,9 @@ Configuring and maintaining a running router is out of scope.
 
 ## Requirements
 
-Python 3.11 or newer, without further packages. `chr-bootstrap` and `chr-info` also need
-e2fsprogs (`debugfs` and `e2fsck`). `chr-fetch` and `npk-info` run wherever Python does.
+Python 3.11 or newer, without further packages. `chr-bootstrap`, `chr-info` and `chr-uefi` also need
+e2fsprogs (`debugfs`, `e2fsck` and `resize2fs`). `chr-fetch` and `npk-info` run wherever Python
+does.
 
 ## Quick start
 
@@ -24,6 +25,9 @@ uv run chr-fetch stable --architecture arm64 --package container
 uv run chr-bootstrap --script cloud-init/hetzner.rsc \
   --device-mode mode=advanced --device-mode container=yes \
   --package container-7.24.5-arm64.npk chr-7.24.5-arm64.img.zip router.img
+
+# Writes an x86 image that boots with UEFI instead of a BIOS, in the layout of the arm64 image
+uv run chr-uefi chr-7.24.5.img.zip router-uefi.img
 
 # Shows the version, state, packages, device-mode, first-boot script and free space of an image
 uv run chr-info router.img

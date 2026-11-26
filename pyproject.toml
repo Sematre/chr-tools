@@ -10,6 +10,7 @@ dependencies = []
 chr-bootstrap = "chr_tools.bootstrap:main"
 chr-fetch = "chr_tools.fetch:main"
 chr-info = "chr_tools.info:main"
+chr-uefi = "chr_tools.uefi:main"
 npk-info = "chr_tools.npk:main"
 
 [build-system]
